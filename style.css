@@ -19,6 +19,7 @@ body {
     min-height: 100vh;
     padding: 20px 0;
     overflow-x: hidden;
+    touch-action: manipulation;
     color: #00ff9d;
     background-image: 
         linear-gradient(45deg, #0a0a1a 25%, transparent 25%),
@@ -31,8 +32,8 @@ body {
 
 .game-container {
     position: relative;
-    width: 100%;
-    max-width: 800px;
+    width: min(100%, 800px, calc(100vh - 60px));
+    width: min(100%, 800px, calc(100dvh - 60px));
     aspect-ratio: 1;
     margin: 0 auto 20px;
     border: 4px solid #00ff9d;
@@ -371,9 +372,9 @@ canvas {
     background: #001a1a;
     border: 2px solid #ff0066;
     color: #ff0066;
-    /* padding: 8px 16px; */
+    padding: 8px 16px;
     cursor: pointer;
-    font-size: 10px;
+    font-size: 14px;
     transition: all 0.3s ease;
     pointer-events: auto;
     font-family: 'PixelFont', monospace;
@@ -414,6 +415,19 @@ canvas {
 .ai-button:hover {
     background: #330033;
     box-shadow: 0 0 15px #ff0066;
+}
+
+/* Logo watermark: fixed overlay, takes no layout height */
+.logo {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.45;
 }
 
 .logo-text {
@@ -497,16 +511,39 @@ button.active {
         0 0 20px #ff0066;
     margin-bottom: 20px;
     font-size: clamp(20px, 5vw, 32px);
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     animation: shake 0.2s infinite;
-}
-
-#gameOver p {
-    font-size: 10px;
 }
 
 .hidden {
     display: none;
+}
+
+/* Mobile: fit game + touch controls into the viewport height, no scrolling */
+@media (max-width: 768px) {
+    body {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: 10px 0 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    .game-container {
+        flex-shrink: 0;
+        /* width bounds: viewport width; ~2/3 of viewport height (touch controls
+           take 32dvh); hard floor for very short screens */
+        width: min(calc(100vw - 20px), calc(68vh - 20px), calc(100vh - 200px));
+        width: min(calc(100vw - 20px), calc(68dvh - 20px), calc(100dvh - 200px));
+        margin: 0 auto 10px;
+    }
+}
+
+/* Hide the watermark when the screen is too short */
+@media (max-height: 600px) {
+    .logo {
+        display: none;
+    }
 }
 
 @media (max-width: 600px) {

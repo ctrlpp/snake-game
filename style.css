@@ -350,13 +350,9 @@ canvas {
     white-space: nowrap;
 }
 
-.food-legend-item svg {
-    width: 13px;
-    height: 13px;
-    fill: none;
-    stroke-width: 2.2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
+.food-legend-item i {
+    width: 9px;
+    height: 9px;
 }
 
 .effect-duration-item {

@@ -350,11 +350,13 @@ canvas {
     white-space: nowrap;
 }
 
-.food-legend-item i {
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
-    box-shadow: 0 0 4px currentColor;
+.food-legend-item svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
 }
 
 .effect-duration-item {
@@ -1161,11 +1163,6 @@ body {
     padding: 3px 6px;
     font-size: 8px;
     justify-content: center;
-}
-
-.hud-bottom .food-legend-item i {
-    width: 7px;
-    height: 7px;
 }
 
 .hud-bottom .effect-durations {

@@ -1418,3 +1418,72 @@ body.is-settings-open .logo {
         gap: 5px;
     }
 }
+
+.zone-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 8px;
+    font: 600 11px/15px system-ui, sans-serif;
+    color: #86f5cb;
+}
+#zoneGoal { color: #ffda76; }
+.settings-panel { z-index: 350; }
+.board-wrap .game-container {
+    animation: none;
+    border-width: 2px;
+    box-shadow: 0 0 8px #00ff9d55;
+}
+body > #touch-controls .touch-button {
+    background: #132339;
+    border: 1px solid #31639a;
+    color: #89caff;
+    box-shadow: inset 0 1px #ffffff12;
+    font: bold 22px system-ui !important;
+    transition: background 80ms;
+}
+body > #touch-controls .touch-button:active { background: #235896; }
+body > #touch-controls .spacebar-button { color: #64f4bd; }
+
+@media (orientation: portrait) and (max-width: 768px) {
+    body { justify-content: center; }
+    .app { flex: 0 1 auto; gap: 6px; }
+    .board-wrap { flex: 0 1 calc(100vw - 20px); }
+    .hud-top { gap: 4px; }
+    .level-row .level-progress { display: flex; align-items: center; gap: 8px; }
+    .level-indicator { margin: 0; }
+    .level-progress .experience-bar { flex: 1; }
+    .hud-top .controls .ai-button { min-height: clamp(30px, 5dvh, 44px); font-size: 11px; }
+    .hud-bottom .effect-durations {
+        max-height: 58px;
+        overflow-y: auto;
+    }
+    .hud-bottom .food-legend { font-size: 10px; gap: 3px 6px; }
+    body > #touch-controls { width: calc(100% - 20px) !important; }
+}
+@media (orientation: portrait) and (max-height: 700px) and (max-width: 768px) {
+    body > #touch-controls {
+        height: clamp(92px, 16dvh, 112px) !important;
+        grid-template-columns: 1fr 1.2fr 1fr .72fr;
+        grid-template-rows: repeat(2, 1fr) !important;
+    }
+    #touch-controls [data-direction="left"] { grid-area: 1 / 1 / 3 / 2 !important; }
+    #touch-controls [data-direction="up"] { grid-area: 1 / 2 !important; }
+    #touch-controls [data-direction="down"] { grid-area: 2 / 2 !important; }
+    #touch-controls [data-direction="right"] { grid-area: 1 / 3 / 3 / 4 !important; }
+    #touch-controls [data-direction="pause"] { grid-area: 1 / 4 / 3 / 5 !important; }
+}
+.hud-top .controls .ai-button:not(.active) {
+    color: #ff91b5;
+    opacity: 1;
+    font-family: system-ui, sans-serif;
+    font-weight: 600;
+}
+@media (orientation: portrait) and (max-width: 768px) and (min-height: 750px) {
+    .hud-top { gap: 8px; }
+    .hud-top .meta-bar, .level-indicator { font-size: 12px; }
+    .zone-status { font-size: 13px; line-height: 20px; }
+    .hud-top .controls .ai-button { font-size: 13px; }
+    .hud-bottom .food-legend { font-size: 12px; padding: 6px; }
+    body > #touch-controls { height: clamp(150px, 21dvh, 190px) !important; }
+}

@@ -1409,3 +1409,19 @@ body > #touch-controls .touch-button:active { background: color-mix(in srgb, var
     .hud-top .controls .ai-button { font-size: 13px; }
     body > #touch-controls { height: clamp(150px, 21dvh, 190px) !important; }
 }
+
+.language-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 12px 0;
+    color: #eee;
+}
+.language-row select {
+    color: #86f5cb;
+    background: #081810;
+    border: 1px solid #00ff9d66;
+    border-radius: 6px;
+    padding: 8px;
+    font: inherit;
+}

@@ -4,37 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#000000">
-    <title>Neon Snake Game</title>
+    <title data-i18n="霓虹贪吃蛇">Neon Snake Game</title>
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
     <div class="app">
         <header class="hud-top">
             <div class="hud-status">
-                <div class="score">Score: <span id="scoreValue">0</span></div>
+                <div class="score"><span data-i18n="分数">Score:</span> <span id="scoreValue">0</span></div>
                 <div class="meta-bar">
-                    <span>最高分 <b id="highScoreValue">0</b></span>
-                    <span>最远区域 <b id="furthestStageValue">1</b></span>
+                    <span><span data-i18n="最高分">最高分</span> <b id="highScoreValue">0</b></span>
+                    <span><span data-i18n="最远区域">最远区域</span> <b id="furthestStageValue">1</b></span>
                     <span id="dailyModeIndicator" class="daily-indicator hidden"></span>
                 </div>
             </div>
             <div class="level-row">
                 <div class="level-progress">
-                    <div class="level-indicator">Level <span id="levelValue">1</span></div>
+                    <div class="level-indicator"><span data-i18n="等级">Level</span> <span id="levelValue">1</span></div>
                     <div class="experience-bar">
                         <div id="expSegments"></div>
                     </div>
                 </div>
                 <div class="difficulty">
-                    <button id="easyBtn" class="active">Easy</button>
-                    <button id="mediumBtn">Medium</button>
-                    <button id="hardBtn">Hard</button>
+                    <button id="easyBtn" class="active" data-i18n="简单">Easy</button>
+                    <button id="mediumBtn" data-i18n="中等">Medium</button>
+                    <button id="hardBtn" data-i18n="困难">Hard</button>
                 </div>
             </div>
             <div class="controls">
-                <button id="aiModeBtn" class="ai-button">AI Mode: OFF</button>
-                <button id="dailyBtn" class="ai-button">每日挑战</button>
-                <button id="settingsBtn" class="ai-button">设置</button>
+                <button id="aiModeBtn" class="ai-button" data-i18n="智能模式：关">AI Mode: OFF</button>
+                <button id="dailyBtn" class="ai-button" data-i18n="每日挑战">每日挑战</button>
+                <button id="settingsBtn" class="ai-button" data-i18n="设置">设置</button>
             </div>
             <div class="zone-status"><span id="zoneName"></span><span id="zoneGoal"></span></div>
         </header>
@@ -56,6 +56,7 @@
         <div class="logo-text">SNAKE@CZK.AI</div>
     </div>
 
+    <script src="./i18n.js"></script>
     <script src="./data/relics.js"></script>
     <script src="./data/zones.js"></script>
     <script src="./save.js"></script>

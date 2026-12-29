@@ -314,62 +314,36 @@ canvas {
 }
 
 .effect-durations {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    z-index: 10;
-}
-
-.food-legend {
-    position: absolute;
-    left: 50%;
-    bottom: 8px;
-    transform: translateX(-50%);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 8px;
-    max-width: 90%;
-    padding: 4px 8px;
-    background: rgba(0, 0, 0, 0.55);
-    border: 1px solid rgba(0, 255, 157, 0.3);
-    border-radius: 8px;
-    z-index: 10;
-    font-size: 9px;
-    line-height: 1;
-}
-
-.food-legend-item {
     display: flex;
     align-items: center;
-    gap: 3px;
-    color: #fff;
+    justify-content: safe center;
+    gap: 6px;
+    height: 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
     white-space: nowrap;
+    scrollbar-width: none;
 }
 
-.food-legend-item i {
-    width: 9px;
-    height: 9px;
+.effect-durations > * {
+    flex: none;
 }
 
 .effect-duration-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+    order: -1;
+    display: grid;
+    gap: 3px;
+    min-width: 46px;
+    text-align: center;
 }
 
 .effect-name {
-    color: #00ff9d;
-    text-shadow: 0 0 5px #00ff9d, 0 0 10px #00ff9d;
-    font-size: 10px;
-    width: 80px;
+    color: #adffdf;
+    font: 600 11px/14px system-ui, sans-serif;
 }
 
 .effect-bar-container {
-    width: 100px;
+    width: 100%;
     height: 5px;
     background-color: rgba(10, 10, 26, 0.7);
     border: 1px solid #00ff9d;
@@ -400,8 +374,8 @@ canvas {
     gap: 10px;
 }
 
-.ai-button {
-    background: #001a1a;
+.hud-top .ai-button {
+    background: transparent;
     border: 2px solid #ff0066;
     color: #ff0066;
     padding: 8px 16px;
@@ -418,35 +392,17 @@ canvas {
     opacity: 0.8;
 }
 
+.hud-top .ai-button::before { content: none; }
+
 .ai-button.active {
-    background: #ff0066;
-    color: #001a1a;
-    box-shadow: 0 0 15px #ff0066;
+    color: #fff;
+    border-color: #ff88b8;
+    opacity: 1;
 }
 
-.ai-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 0, 102, 0.2),
-        transparent
-    );
-    transition: 0.5s;
-}
-
-.ai-button:hover::before {
-    left: 100%;
-}
-
+.ai-button.active,
 .ai-button:hover {
-    background: #330033;
-    box-shadow: 0 0 15px #ff0066;
+    box-shadow: 0 0 6px #ff006688;
 }
 
 /* Logo watermark: fixed overlay, takes no layout height */
@@ -1149,30 +1105,6 @@ body {
     pointer-events: auto;
 }
 
-.hud-bottom .food-legend {
-    position: static;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    max-width: 100%;
-    gap: 3px 7px;
-    padding: 3px 6px;
-    font-size: 8px;
-    justify-content: center;
-}
-
-.hud-bottom .effect-durations {
-    position: static !important;
-    inset: auto !important;
-    padding: 0 !important;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    min-height: 18px;
-}
-
 /* ---- touch d-pad: compact but still tappable ---- */
 body > #touch-controls {
     height: clamp(140px, 18dvh, 168px) !important;
@@ -1340,16 +1272,6 @@ body.is-gameover .logo {
         justify-content: flex-start;
     }
 
-    .hud-bottom .food-legend {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .hud-bottom .effect-durations {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
     .logo {
         display: none;
     }
@@ -1398,9 +1320,6 @@ body.is-settings-open .logo {
         width: min(100%, 100cqh, 800px);
     }
 
-    .hud-bottom .food-legend {
-        font-size: 10px;
-    }
 }
 
 /* ---- very narrow phones ---- */
@@ -1453,11 +1372,6 @@ body > #touch-controls .spacebar-button { --key-color: var(--food-color, #64f4bd
     .level-indicator { margin: 0; }
     .level-progress .experience-bar { flex: 1; }
     .hud-top .controls .ai-button { min-height: clamp(30px, 5dvh, 44px); font-size: 11px; }
-    .hud-bottom .effect-durations {
-        max-height: 58px;
-        overflow-y: auto;
-    }
-    .hud-bottom .food-legend { font-size: 10px; gap: 3px 6px; }
     body > #touch-controls { width: calc(100% - 20px) !important; }
 }
 @media (orientation: portrait) and (max-height: 700px) and (max-width: 768px) {
@@ -1483,6 +1397,5 @@ body > #touch-controls .spacebar-button { --key-color: var(--food-color, #64f4bd
     .hud-top .meta-bar, .level-indicator { font-size: 12px; }
     .zone-status { font-size: 13px; line-height: 20px; }
     .hud-top .controls .ai-button { font-size: 13px; }
-    .hud-bottom .food-legend { font-size: 12px; padding: 6px; }
     body > #touch-controls { height: clamp(150px, 21dvh, 190px) !important; }
 }

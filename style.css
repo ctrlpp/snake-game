@@ -10,7 +10,7 @@
 }
 
 body {
-    background: #0a0a1a;
+    background: #000;
     font-family: 'PixelFont', 'Press Start 2P', monospace;
     display: flex;
     flex-direction: column;
@@ -21,13 +21,6 @@ body {
     overflow-x: hidden;
     touch-action: manipulation;
     color: #00ff9d;
-    background-image: 
-        linear-gradient(45deg, #0a0a1a 25%, transparent 25%),
-        linear-gradient(-45deg, #0a0a1a 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #0a0a1a 75%),
-        linear-gradient(-45deg, transparent 75%, #0a0a1a 75%);
-    background-size: 20px 20px;
-    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
 }
 
 .game-container {
@@ -290,7 +283,7 @@ canvas {
 
 .experience-bar {
     height: 10px;
-    background-color: rgba(10, 10, 26, 0.7);
+    background-color: rgba(0, 0, 0, 0.7);
     border: 1px solid #00ff9d;
     border-radius: 3px;
     overflow: hidden;
@@ -345,7 +338,7 @@ canvas {
 .effect-bar-container {
     width: 100%;
     height: 5px;
-    background-color: rgba(10, 10, 26, 0.7);
+    background-color: rgba(0, 0, 0, 0.7);
     border: 1px solid #00ff9d;
     border-radius: 2px;
     overflow: hidden;
@@ -592,7 +585,7 @@ button.active {
     overflow-y: auto;
     pointer-events: auto;
     padding: clamp(12px, 2.4vw, 22px);
-    background: rgba(0, 12, 20, 0.94);
+    background: rgba(0, 0, 0, 0.94);
     border: 2px solid #00ff9d;
     box-shadow: 0 0 24px rgba(0, 255, 157, 0.8);
     text-align: left;
@@ -829,7 +822,7 @@ button.active {
     align-items: center;
     justify-content: center;
     padding: 14px;
-    background: rgba(0, 5, 12, 0.72);
+    background: rgba(0, 0, 0, 0.72);
     pointer-events: auto;
 }
 
@@ -841,7 +834,7 @@ button.active {
     width: min(100%, 520px);
     max-height: 100%;
     overflow-y: auto;
-    background: rgba(0, 15, 24, 0.98);
+    background: rgba(0, 0, 0, 0.98);
     border: 2px solid #00ff9d;
     box-shadow: 0 0 24px rgba(0, 255, 157, 0.7);
     border-radius: 8px;
@@ -1107,6 +1100,9 @@ body {
 
 /* ---- touch d-pad: compact but still tappable ---- */
 body > #touch-controls {
+    grid-template-columns: 22% 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas: "pause up up" "pause left right" "pause down down";
     height: clamp(140px, 18dvh, 168px) !important;
     width: min(94vw, 340px) !important;
     margin: 4px auto calc(4px + env(safe-area-inset-bottom, 0px)) !important;
@@ -1144,7 +1140,7 @@ body.is-gameover .logo {
     padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px));
     border: 0;
     box-shadow: none;
-    background: rgba(0, 8, 14, 0.97);
+    background: rgba(0, 0, 0, 0.97);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1160,7 +1156,7 @@ body.is-gameover .logo {
     padding: clamp(12px, 3.4vw, 20px);
     border: 2px solid #00ff9d;
     border-radius: 10px;
-    background: rgba(0, 12, 20, 0.98);
+    background: rgba(0, 0, 0, 0.98);
     box-shadow: 0 0 24px rgba(0, 255, 157, 0.55);
 }
 
@@ -1178,7 +1174,7 @@ body.is-gameover .logo {
     inset: 0;
     z-index: 200;
     padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px));
-    background: rgba(0, 5, 12, 0.86);
+    background: rgba(0, 0, 0, 0.86);
 }
 
 .settings-card {
@@ -1283,6 +1279,7 @@ body.is-gameover .logo {
         bottom: max(6px, env(safe-area-inset-bottom, 0px)) !important;
         left: auto !important;
         height: auto !important;
+        grid-template-columns: 44px 1fr 1fr;
         width: 150px !important;
         margin: 0 !important;
     }
@@ -1350,18 +1347,17 @@ body.is-settings-open .logo {
     box-shadow: 0 0 8px #00ff9d55;
 }
 body > #touch-controls .touch-button {
-    --key-color: var(--food-color, #89caff);
-    background: #132339;
-    background: color-mix(in srgb, var(--key-color) 14%, #081323);
+    --key-color: var(--food-color, #00ff9d);
+    background: #000;
+    background: color-mix(in srgb, var(--food-color, #000) 14%, #000);
     border: 1px solid var(--key-color);
     color: var(--key-color);
-    color: color-mix(in srgb, var(--key-color) 68%, white);
+    color: color-mix(in srgb, var(--food-color, #00ff9d) 80%, white);
     box-shadow: inset 0 0 12px color-mix(in srgb, var(--key-color) 24%, transparent);
     font: bold 22px system-ui !important;
     transition: background 80ms;
 }
-body > #touch-controls .touch-button:active { background: color-mix(in srgb, var(--key-color) 36%, #081323); }
-body > #touch-controls .spacebar-button { --key-color: var(--food-color, #64f4bd); }
+body > #touch-controls .touch-button:active { background: color-mix(in srgb, var(--key-color) 36%, #000); }
 
 @media (orientation: portrait) and (max-width: 768px) {
     body { justify-content: center; }
@@ -1377,14 +1373,10 @@ body > #touch-controls .spacebar-button { --key-color: var(--food-color, #64f4bd
 @media (orientation: portrait) and (max-height: 700px) and (max-width: 768px) {
     body > #touch-controls {
         height: clamp(92px, 16dvh, 112px) !important;
-        grid-template-columns: 1fr 1.2fr 1fr .72fr;
-        grid-template-rows: repeat(2, 1fr) !important;
+        grid-template-columns: .72fr 1fr 1.2fr 1fr;
+        grid-template-rows: repeat(2, 1fr);
+        grid-template-areas: "pause left up right" "pause left down right";
     }
-    #touch-controls [data-direction="left"] { grid-area: 1 / 1 / 3 / 2 !important; }
-    #touch-controls [data-direction="up"] { grid-area: 1 / 2 !important; }
-    #touch-controls [data-direction="down"] { grid-area: 2 / 2 !important; }
-    #touch-controls [data-direction="right"] { grid-area: 1 / 3 / 3 / 4 !important; }
-    #touch-controls [data-direction="pause"] { grid-area: 1 / 4 / 3 / 5 !important; }
 }
 .hud-top .controls .ai-button:not(.active) {
     color: #ff91b5;

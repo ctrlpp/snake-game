@@ -369,34 +369,18 @@ canvas {
 
 .hud-top .ai-button {
     background: transparent;
-    border: 2px solid #ff0066;
-    color: #ff0066;
-    padding: 8px 16px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    pointer-events: auto;
-    font-family: 'PixelFont', monospace;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    position: relative;
-    overflow: hidden;
+    color: #ff3333;
+    border-color: currentColor;
     border-radius: 5px;
-    opacity: 0.8;
+    box-shadow: none;
+    font-family: system-ui, sans-serif;
+    font-weight: 600;
+    transition: transform 80ms;
 }
 
 .hud-top .ai-button::before { content: none; }
-
-.ai-button.active {
-    color: #fff;
-    border-color: #ff88b8;
-    opacity: 1;
-}
-
-.ai-button.active,
-.ai-button:hover {
-    box-shadow: 0 0 6px #ff006688;
-}
+.hud-top .ai-button:active { transform: scale(0.97); }
+.hud-top .ai-button:focus-visible { outline: 2px solid currentColor; }
 
 /* Logo watermark: fixed overlay, takes no layout height */
 .logo {
@@ -1377,12 +1361,6 @@ body > #touch-controls .touch-button:active { background: color-mix(in srgb, var
         grid-template-rows: repeat(2, 1fr);
         grid-template-areas: "pause left up right" "pause left down right";
     }
-}
-.hud-top .controls .ai-button:not(.active) {
-    color: #ff91b5;
-    opacity: 1;
-    font-family: system-ui, sans-serif;
-    font-weight: 600;
 }
 @media (orientation: portrait) and (max-width: 768px) and (min-height: 750px) {
     .hud-top { gap: 8px; }

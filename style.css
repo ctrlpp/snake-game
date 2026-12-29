@@ -4,14 +4,17 @@
     box-sizing: border-box;
 }
 
-@font-face {
-    font-family: 'PixelFont';
-    src: url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+:root {
+    --ui-font: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+button, select {
+    font-family: inherit;
 }
 
 body {
     background: #000;
-    font-family: 'PixelFont', 'Press Start 2P', monospace;
+    font-family: var(--ui-font);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -332,7 +335,7 @@ canvas {
 
 .effect-name {
     color: #adffdf;
-    font: 600 11px/14px system-ui, sans-serif;
+    font: 600 11px/14px var(--ui-font);
 }
 
 .effect-bar-container {
@@ -373,7 +376,7 @@ canvas {
     border-color: currentColor;
     border-radius: 5px;
     box-shadow: none;
-    font-family: system-ui, sans-serif;
+    font-family: var(--ui-font);
     font-weight: 600;
     transition: transform 80ms;
 }
@@ -410,7 +413,6 @@ button {
     font-size: 14px;
     transition: all 0.3s ease;
     pointer-events: auto;
-    font-family: 'PixelFont', monospace;
     text-transform: uppercase;
     letter-spacing: 1px;
     position: relative;
@@ -459,7 +461,6 @@ button.active {
     padding: clamp(15px, 3vw, 30px);
     border: 2px solid #00ff9d;
     box-shadow: 0 0 30px #00ff9d;
-    font-family: 'PixelFont', monospace;
     letter-spacing: clamp(1px, 0.3vw, 2px);
 }
 
@@ -760,7 +761,6 @@ button.active {
 .icon-btn {
     pointer-events: auto;
     cursor: pointer;
-    font-family: 'PixelFont', monospace;
     border-radius: 5px;
     padding: 7px 12px;
     font-size: 11px;
@@ -1298,7 +1298,7 @@ body.is-settings-open .logo {
 
     .hud-top .score { font-size: 18px; }
     .hud-top .meta-bar {
-        font: 12px system-ui, sans-serif;
+        font: 12px var(--ui-font);
         flex-wrap: wrap;
         justify-content: flex-start;
     }
@@ -1360,7 +1360,7 @@ body.is-settings-open .logo {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0 8px;
-    font: 600 11px/15px system-ui, sans-serif;
+    font: 600 11px/15px var(--ui-font);
     color: #86f5cb;
 }
 #zoneGoal { color: #ffda76; }
@@ -1378,7 +1378,7 @@ body > #touch-controls .touch-button {
     color: var(--key-color);
     color: color-mix(in srgb, var(--food-color, #00ff9d) 80%, white);
     box-shadow: inset 0 0 12px color-mix(in srgb, var(--key-color) 24%, transparent);
-    font: bold 22px system-ui !important;
+    font: bold 22px var(--ui-font) !important;
     transition: background 80ms;
 }
 body > #touch-controls .touch-button:active { background: color-mix(in srgb, var(--key-color) 36%, #000); }
@@ -1414,14 +1414,60 @@ body > #touch-controls .touch-button:active { background: color-mix(in srgb, var
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 12px 0;
-    color: #eee;
+    gap: 8px;
+    color: #80deea;
+    font-size: 12px;
+    font-weight: 600;
 }
+
 .language-row select {
-    color: #86f5cb;
-    background: #081810;
-    border: 1px solid #00ff9d66;
-    border-radius: 6px;
-    padding: 8px;
+    appearance: none;
+    color-scheme: dark;
+    cursor: pointer;
     font: inherit;
+    color: #00ff9d;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    padding: 8px 32px 8px 12px;
+    background: #001a1a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300ff9d' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;
+}
+
+.language-row select:is(:hover, :focus-visible) {
+    box-shadow: 0 0 10px #00ff9d80;
+}
+
+.language-row select:focus-visible {
+    outline: 2px solid #80deea;
+    outline-offset: 2px;
+}
+
+@supports (appearance: base-select) {
+    .language-row select,
+    .language-row select::picker(select) {
+        appearance: base-select;
+    }
+
+    .language-row select::picker-icon {
+        display: none;
+    }
+
+    .language-row select::picker(select) {
+        margin-block: 4px;
+        background: #001a1a;
+        border: 1px solid #00ff9d;
+        border-radius: 5px;
+        box-shadow: 0 0 12px #00ff9d66;
+        color: #00ff9d;
+        font: inherit;
+    }
+
+    .language-row option {
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    .language-row option:is(:hover, :focus-visible, :checked) {
+        background: #00ff9d;
+        color: #001a1a;
+    }
 }

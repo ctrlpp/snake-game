@@ -369,7 +369,7 @@ canvas {
 
 .hud-top .ai-button {
     background: transparent;
-    color: #ff3333;
+    color: #00ff9d;
     border-color: currentColor;
     border-radius: 5px;
     box-shadow: none;
@@ -1275,32 +1275,72 @@ body.is-settings-open .logo {
     display: none !important;
 }
 
-/* ---- desktop: keep the HUD compact and the board capped ---- */
-@media (min-width: 769px) {
+/* Keep the desktop controls and status aligned to the square playfield. */
+@media (min-width: 769px) and (min-height: 521px) {
     .app {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 12px 12px 0;
+        flex: 0 1 auto;
+        width: min(100vw - 32px, 100dvh - 148px, 1200px);
+        margin: auto;
+        padding: 0;
+        gap: 10px;
     }
 
-    .hud-top .score {
-        font-size: 18px;
+    .hud-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 24px;
     }
 
+    .hud-status {
+        justify-content: flex-start;
+        gap: 16px;
+    }
+
+    .hud-top .score { font-size: 18px; }
+    .hud-top .meta-bar {
+        font: 12px system-ui, sans-serif;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .level-row .level-progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .level-row .level-indicator { margin: 0; font-size: 12px; }
+    .level-row .experience-bar { flex: 1; }
     .hud-top .controls {
-        justify-content: flex-end;
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: center;
     }
-
     .hud-top .controls .ai-button {
-        flex: 0 0 auto;
-        padding: 8px 14px;
+        padding: 8px 12px;
         font-size: 12px;
     }
-
-    .board-wrap .game-container {
-        width: min(100%, 100cqh, 800px);
+    .hud-top .zone-status {
+        grid-column: 1 / -1;
+        font-size: 13px;
+        line-height: 18px;
     }
+    .board-wrap {
+        flex: 0 1 auto;
+        width: 100%;
+        aspect-ratio: 1;
+    }
+    .logo { left: auto; right: 12px; bottom: 12px; }
+}
 
+@media (min-width: 769px) and (min-height: 521px) and (max-height: 740px) {
+    .hud-top { gap: 4px 10px; }
+    .hud-top .controls .ai-button { padding: 6px; font-size: 10px; }
+    .hud-top .zone-status { font-size: 11px; }
+    .hud-status { gap: 6px; }
+    .hud-top .meta-bar { font-size: 10px; }
+}
+
+@media (min-width: 769px) and (max-aspect-ratio: 6/5) {
+    .logo { display: none; }
 }
 
 /* ---- very narrow phones ---- */
